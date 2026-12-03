@@ -1,0 +1,3 @@
+llama-index-core
+llama-index-tools-mcp
+llama-index-llms-anthropic
