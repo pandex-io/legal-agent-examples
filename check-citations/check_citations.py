@@ -51,7 +51,7 @@ def check(session: requests.Session, cite: str, as_of: str | None) -> tuple[str,
         json={"id": cite, "history": True, "cases": False, "max_tokens": 200},
         timeout=60,
     )
-    if r.status_code == 400:
+    if r.status_code in (400, 404):  # 404: not held; 400: not understood
         return "missing", r.json().get("error", "")
     r.raise_for_status()
     doc = r.json()

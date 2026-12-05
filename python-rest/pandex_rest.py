@@ -18,7 +18,7 @@ if os.environ.get("PANDEX_API_KEY"):
 def call(endpoint: str, **body) -> dict:
     r = session.post(f"{API}/{endpoint}", json=body, timeout=60)
     if r.status_code != 200:
-        # 400: the message says what to pass instead. 429: the limit is reached.
+        # 400: the message says what to pass instead. 404: not held. 429: the limit is reached.
         raise RuntimeError(f"{endpoint} {r.status_code}: {r.json().get('error', r.text)}")
     return r.json()
 
